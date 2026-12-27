@@ -1,0 +1,3 @@
+google-adk[mcp]==2.17.1
+# Only needed for HITECHCLOUD_AGENT_MODEL=hitechcloud/<model id> (AI Gateway through LiteLLM)
+litellm>=1.80

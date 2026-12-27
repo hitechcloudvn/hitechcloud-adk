@@ -1,0 +1,28 @@
+[project]
+name = "hitechcloud-adk"
+version = "0.1.0"
+description = "HiTechCloud sample agent for Google ADK: the HiTechCloud customer MCP server as an ADK toolset."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["google-adk[mcp]==2.17.1"]
+
+[project.optional-dependencies]
+gateway = ["litellm>=1.80"]
+dev = ["pytest>=8", "ruff>=0.17"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+ignore = ["S310"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+"scripts/scan_public.py" = ["S104", "S603", "S607"]
