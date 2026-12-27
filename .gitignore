@@ -1,0 +1,10 @@
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.env
+.adk/
+.pytest_cache/
+.ruff_cache/
+hitechcloud_agent/.agent_engine_config.json

@@ -1,0 +1,8 @@
+{
+  "display_name": "HiTechCloud assistant",
+  "description": "Answers questions about a HiTechCloud account through the HiTechCloud MCP server.",
+  "env_vars": {
+    "HITECHCLOUD_TOKEN": { "secret": "hitechcloud-token", "version": "latest" },
+    "HITECHCLOUD_ALLOW_WRITES": "0"
+  }
+}
