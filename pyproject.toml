@@ -25,4 +25,4 @@ ignore = ["S310"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101", "S105", "S106"]
-"scripts/scan_public.py" = ["S603", "S607"]
+"scripts/scan_public.py" = ["S104", "S603", "S607"]
