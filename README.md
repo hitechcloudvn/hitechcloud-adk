@@ -1,14 +1,20 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud agent for Google ADK: A sample ADK agent that reads your HiTechCloud account and asks before it acts"></p>
 
 # HiTechCloud agent for Google ADK
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-adk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-adk/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-A sample [Agent Development Kit](https://adk.dev) (ADK) agent that uses the
-[HiTechCloud](https://hitechcloud.vn) customer MCP server `https://mcp.hitechcloud.vn/mcp` as an ADK
-`McpToolset` (Streamable HTTP). Run it locally with `adk web`, deploy it to Vertex AI Agent Engine (Agent
-Runtime) and register it in Gemini Enterprise.
+A sample [Agent Development Kit](https://adk.dev) agent that uses the [HiTechCloud](https://hitechcloud.vn) customer MCP server `https://mcp.hitechcloud.vn/mcp` as an `McpToolset` over Streamable HTTP. Try it with `adk web`, deploy it to Vertex AI Agent Engine, or register it in Gemini Enterprise. The toolset can also be imported into an agent you already have.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-adk-en.pptx), [PDF](docs/presentation/hitechcloud-adk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Design of the agent: Read-only by default; Human approval; Token per session; Model choice; Reusable toolset; Agent Engine config"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="You ask → Agent picks a tool → You confirm → MCP server runs it"></p>
+
+## Design rules of the sample
 
 1. **Read-only by default**: only tools the server marks `readOnlyHint: true` are given to the model.
 2. **Human approval**: with writes enabled, any call that carries `confirm: true` (paid, destructive or
@@ -128,6 +134,9 @@ metadata: `https://mcp.hitechcloud.vn/.well-known/oauth-authorization-server`.
 
 ## Development
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-adk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-adk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 pip install -r hitechcloud_agent/requirements.txt pytest ruff
 ruff check . && ruff format --check .
@@ -145,3 +154,7 @@ python -m pytest -q        # offline: no Gemini key or HiTechCloud token needed
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

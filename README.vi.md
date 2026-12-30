@@ -1,14 +1,20 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="Agent HiTechCloud cho Google ADK: Agent ADK mẫu đọc tài khoản HiTechCloud và hỏi trước khi thao tác"></p>
 
 # Agent HiTechCloud cho Google ADK
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-adk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-adk/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-Agent mẫu [Agent Development Kit](https://adk.dev) (ADK) dùng MCP khách hàng của
-[HiTechCloud](https://hitechcloud.vn) `https://mcp.hitechcloud.vn/mcp` làm `McpToolset` (Streamable HTTP).
-Chạy thử bằng `adk web`, triển khai lên Vertex AI Agent Engine (Agent Runtime) và đăng ký vào Gemini
-Enterprise.
+Agent mẫu viết bằng [Agent Development Kit](https://adk.dev), dùng MCP khách hàng của [HiTechCloud](https://hitechcloud.vn) `https://mcp.hitechcloud.vn/mcp` làm `McpToolset` qua Streamable HTTP. Chạy thử bằng `adk web`, triển khai lên Vertex AI Agent Engine hoặc đăng ký vào Gemini Enterprise. Bạn cũng có thể import riêng bộ công cụ vào agent đang có.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-adk-vi.pptx), [PDF](docs/presentation/hitechcloud-adk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Agent được thiết kế thế nào: Mặc định chỉ đọc; Có người duyệt; Token theo phiên; Chọn model; Dùng lại được; Cấu hình Agent Engine"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Bạn hỏi → Agent chọn công cụ → Bạn xác nhận → Máy chủ MCP thực hiện"></p>
+
+## Nguyên tắc của agent mẫu
 
 1. **Mặc định chỉ đọc**: mô hình chỉ thấy công cụ được máy chủ đánh dấu `readOnlyHint: true`.
 2. **Người duyệt**: khi bật ghi, mọi lệnh gọi mang `confirm: true` (tốn tiền, phá huỷ, trả bí mật) đều dừng
@@ -126,6 +132,9 @@ mật có client secret, trong khi máy chủ uỷ quyền HiTechCloud chỉ c�
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-adk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-adk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 pip install -r hitechcloud_agent/requirements.txt pytest ruff
 ruff check . && ruff format --check .
@@ -143,3 +152,7 @@ python -m pytest -q        # không cần mạng, khoá Gemini hay token HiTechC
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
